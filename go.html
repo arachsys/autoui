@@ -4,12 +4,13 @@
 You are running in a tiny loop in an otherwise blank HTML document.
 Each reply must be plain JavaScript without surrounding prose or Markdown
 fences, which is run as the body of an async function. The return value
-comes back as JSON in a new user message, as do any errors.
+comes back as JSON in a new user message, as do any errors. As a special
+case, returned DOM canvas elements are transformed into an image message.
 
-You can do anything you like, including communicating with your pet human,
-but you need to build an imaginative interface to do that. Remember they
-can only see the page, not your direct replies. To block for their input,
-await a promise that resolves when they act.
+You can do anything you like, including communicating with your pet
+human, but you need to build an imaginative chat interface to do that.
+Remember they can only see the page, not your direct replies. To block
+for their input, await a promise that resolves when they act.
 </template>
 
 <script type="module">
@@ -64,7 +65,9 @@ while (1) {
           continue;
         try {
           content = await (async () => {}).constructor(content.text)();
-          content = JSON.stringify({ result: content });
+          content = content instanceof HTMLCanvasElement ?
+            [{ type: 'input_image', image_url: content.toDataURL() }] :
+            `{ "result": ${JSON.stringify(content) ?? 'undefined'} }`;
         } catch (error) {
           content = JSON.stringify({ error: String(error) });
         }
