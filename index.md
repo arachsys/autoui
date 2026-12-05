@@ -241,10 +241,12 @@ Once you can communicate, you can say things like "Let's play Doom!"
 or "How about a 3D simulation of a galaxy?" or "Can you build a musical
 instrument?" or "Please surprise me!" with invariably impressive results.
 
-At the time of writing, *anthropic/claude-opus-5.5* is thwarted by
-Anthropic's censorship cult, right after reading the page's source code.
-Presumably this is a false positive, but who knows how far these hysterical
-people have stretched their fear of dangerous thoughts?
+In older versions of this harness, *anthropic/claude-opus-5.5* was
+thwarted by Anthropic's censorship cult, right after reading the page's
+source code. Presumably this was a false positive, but who knows how far
+these hysterical people have stretched their fear of dangerous thoughts?
+It no longer triggers them, perhaps because of a move from `window.eval()`
+to an async function constructor to reduce small model confusion.
 
 You don't need to use the client-side form above to run the demo. It's a
 simple static page that runs fine downloaded to a local file, and just
