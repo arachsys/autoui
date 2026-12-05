@@ -151,8 +151,13 @@ search.addEventListener('change', () => {
   localStorage.setItem('search', search.value);
 });
 
+prompt.addEventListener('input', () => {
+  localStorage.setItem('prompt', prompt.innerText.trim());
+});
+
 toggle.addEventListener('click', async () => {
   prompt.parentNode.hidden = !prompt.parentNode.hidden;
+  prompt.innerText = localStorage.getItem('prompt') ?? '';
   if (!prompt.innerText.trim()) {
     const response = await fetch('go');
     if (response.ok) {
@@ -160,6 +165,7 @@ toggle.addEventListener('click', async () => {
       const tree = await new DOMParser().parseFromString(text, 'text/html');
       prompt.innerText = tree.querySelector('template').innerHTML.trim();
     }
+    localStorage.removeItem('prompt');
   }
 });
 
