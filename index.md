@@ -2,8 +2,8 @@
 
 *The DOMancer: summon a user interface from an empty page*
 
-This demo runs an [OpenRouter](https://openrouter.ai/) model in a tiny loop
-on a blank HTML page, giving it only the ability to `eval()` JavaScript.
+This demo runs an [OpenRouter](https://openrouter.ai/) model in a tiny
+loop on a blank HTML page, giving it only the ability to run JavaScript.
 The model figures out the setup, builds a DOM interface from scratch to
 talk to you, and can create other impressive graphical HTML toys on the fly.
 
@@ -207,7 +207,9 @@ inviting chat interface with Luna 6, and around $0.0007 with Haiku 5.5
 or Inkling 2 Small. Default reasoning is usually fine.
 
 Even tiny models like *thinkingmachines/inkling-2-mini* (which fits
-comfortably in 32GB of RAM) can successfully drive the harness.
+comfortably in 32GB of RAM) can successfully drive the harness. At the
+other end of the scale, large models like *google/gemini-4-neon* or
+*openai/gpt-6.2-astra* effortlessly improvise remarkable web applications.
 
 To open the console on a desktop browser, use the following keyboard
 shortcuts:
@@ -223,12 +225,11 @@ first. Other browsers are less patronising. The demo works fine on
 mobile devices too, but you can't easily watch the console to monitor
 progress there.
 
-The blank page sits apparently idle for a short time while the model
-reasons about the setup, and larger models can think for thirty seconds
-or more before returning with something imaginative. If the API call
-drops or fails, or if any other error occurs, a dialog box reports this.
-Reloading the page restarts generation from scratch, so if you get a
-boring first turn, it's worth retrying.
+The blank page sits apparently idle for a time while the model reasons about
+the setup, and larger models can think for a minute or more before showing
+any sign of activity. If the API call drops or fails, or if any other error
+occurs, a dialog box reports this. Reloading the page restarts generation
+from scratch, so if you get a boring first turn, it's worth retrying.
 
 With the default prompt, most modern models quickly understand the
 scenario, and correctly block awaiting user input where appropriate.
@@ -237,9 +238,10 @@ so it's best to limit the amount of credit available to the key you use,
 and keep an eye on activity in the console at first. After a model has
 successfully waited, it's unlikely to end up spinning on a later turn.
 
-Once you can communicate, you can say things like "Let's play Doom!"
-or "How about a 3D simulation of a galaxy?" or "Can you build a musical
-instrument?" or "Please surprise me!" with invariably impressive results.
+Once you can communicate, you can say things like "Let's play Doom!",
+"How about a 3D simulation of a galaxy?", "Can you build a musical
+instrument?", "Am I smiling or frowning?" or "Please surprise me!"
+with invariably impressive results.
 
 In older versions of this harness, *anthropic/claude-opus-5.5* was
 thwarted by Anthropic's censorship cult, right after reading the page's
@@ -256,6 +258,25 @@ You can also specify `api` to override the responses endpoint, `prompt`
 to change the system prompt, `reasoning` to set the reasoning effort
 level, and `search` to enable the native web search tool.
 
+This launcher has no sandboxing beyond the browser's own per-origin
+restrictions, giving a model freedom to access anything a normal
+secure-context page can. For example, it can request access to the camera,
+microphone, location or screen capture, `fetch()` resources subject to
+cross-origin limitations or via a public CORS proxy, call WebGL and audio
+APIs, and even write to your clipboard. You can also invite it to use its
+own OpenRouter key from the hash to call sub-models for image and video
+generation, or speech synthesis and transcription. Persistent writes to
+localStorage, indexedDB or cookies are also possible, though the default
+prompt discourages them.
+
+You could serve the harness with `Content-Security-Policy: sandbox
+allow-scripts` or run it in an iframe with `sandbox="allow-scripts"`,
+making the origin opaque and enforcing more restrictions. This blocks
+navigation and persistent storage, but also impedes other useful APIs that
+(rightly or wrongly) require a secure context. In a lower-trust setup,
+you might also want to pass the key to the harness in a way that doesn't
+expose it for unauthorised use or exfiltration by the model.
+
 An early prototype exposed `eval()` as a custom tool, but this encouraged
 smaller models to address the user with assistant replies even when
 directly told or shown that the harness ignores them. Repurposing the
@@ -267,8 +288,8 @@ for the details. The code is in two halves: the request happens in the Go
 button click handler if `key.value` is empty, and the callback is dealt
 with at top level when the module is evaluated.
 
-If you enjoyed this demo, you might also be interested in
-[ua](https://github.com/arachsys/ua).
+If you enjoyed this demo, you might also be interested in my command-line
+harness, [ua](https://github.com/arachsys/ua).
 
 ## Contact
 
