@@ -201,15 +201,16 @@ go.addEventListener('click', async () => {
 ## Notes
 
 Recent but cheap models like *openai/gpt-6-luna*,
-*anthropic/claude-haiku-5.5* or *thinkingmachines/inkling-2-small* are
-a good starting point; it typically costs around $0.0005 to one-shot an
-inviting chat interface with Luna 6, and around $0.0007 with Haiku 5.5
-or Inkling 2 Small. Default reasoning is usually fine.
+*mistralai/mistral-5-flash* or *thinkingmachines/inkling-2-small* are a
+good starting point; it typically costs around $0.0005 to one-shot an
+inviting chat interface with Luna 6, and around $0.001 with Mistral 5
+Flash or Inkling 2 Small. Default reasoning is usually fine.
 
-Even tiny models like *thinkingmachines/inkling-2-mini* (which fits
-comfortably in 32GB of RAM) can successfully drive the harness. At the
-other end of the scale, large models like *google/gemini-4-neon* or
-*openai/gpt-6.2-astra* effortlessly improvise remarkable web applications.
+Even tiny models can successfully drive the harness, such as
+*meta/muse-glimmer-1.5* and *thinkingmachines/inkling-2-mini* which fit
+comfortably in 32GB of RAM, or *mistralai/mistral-5-nano* in 64GB of RAM,
+At the other end of the scale, large models like *google/gemini-4-neon* or
+*openai/gpt-6.3-astra* effortlessly improvise remarkable web applications.
 
 To open the console on a desktop browser, use the following keyboard
 shortcuts:
@@ -243,8 +244,8 @@ Once you can communicate, you can say things like "Let's play Doom!",
 instrument?", "Am I smiling or frowning?" or "Please surprise me!"
 with invariably impressive results.
 
-In older versions of this harness, *anthropic/claude-opus-5.5* was
-thwarted by Anthropic's censorship cult, right after reading the page's
+In older versions of this harness, *anthropic/claude-opus-5.5* was thwarted
+by Anthropic's vile censorship cult, right after reading the page's
 source code. Presumably this was a false positive, but who knows how far
 these hysterical people have stretched their fear of dangerous thoughts?
 It no longer triggers them, perhaps because of a move from `window.eval()`
