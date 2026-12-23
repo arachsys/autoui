@@ -23,6 +23,7 @@ generate or process images and audio, or to transcribe speech.
 const config = {
   api: 'https://openrouter.ai/api/v1/responses',
   prompt: document.querySelector('template').innerHTML.trim(),
+  session: crypto.randomUUID?.(),
   ...Object.fromEntries(new URLSearchParams(location.hash.slice(1)))
 };
 
@@ -43,6 +44,7 @@ while (1) {
         input: conversation,
         reasoning: { effort: config.reasoning },
         safety_identifier: config.key?.slice(-16),
+        session_id: config.session,
         store: false,
         tools: 'search' in config ? [{ type: 'web_search' }] : []
       })
